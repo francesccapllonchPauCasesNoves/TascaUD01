@@ -5,9 +5,10 @@
 package capllonch_massanet_francesc_sig_ud03;
 import java.awt.Component;
 import java.time.LocalTime;
-import javax.accessibility.AccessibleContext;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JLabel;
-import javax.swing.event.EventListenerList;
 import javax.swing.plaf.ComponentUI;
 import javax.swing.Timer;
 
@@ -21,16 +22,55 @@ public class RellotgeDigital extends JLabel{
     private boolean alarmaActivada = false;
     private int horaAlarma = 0;
     private int minutAlarma = 0;
-    private String missatge = "Rellotge digital creat!";
+    private String missatge = "Alarma!";
+    
+    private Timer timer;
+    private List<AlarmaListener> listeners = new ArrayList<>();
 
     public RellotgeDigital() {
-        this.missatge = "Rellotge digital creat!";
+        actualitzarRellotge();
+        timer = new Timer(1000, e ->{
+            actualitzarRellotge();
+            comprovarAlarma();
+        });
+        timer.start();
     }
     
     private void actualitzarRellotge(){
-        getHoraAlarma();
-        getMinutAlarma();
-        LocalTime.now();
+        LocalTime horaActual = LocalTime.now();
+        DateTimeFormatter format;
+        
+        if(format24){
+            format = DateTimeFormatter.ofPattern("HH:mm:ss");
+        }else{
+            format= DateTimeFormatter.ofPattern("hh:mm:ss a");
+        }
+        
+        setText(horaActual.format(format));
+    }
+    
+    private void comprovarAlarma(){
+        if(alarmaActivada){
+            LocalTime horaActual = LocalTime.now();
+            if(horaActual.getHour() == horaAlarma && horaActual.getMinute() == minutAlarma && horaActual.getSecond() == 0){
+                mostrarAlarma();
+            }
+        }
+    }
+    
+    public void addAlarmaListener(AlarmaListener listener) {
+        listeners.add(listener);
+    }
+
+    public void removeAlarmaListener(AlarmaListener listener) {
+        listeners.remove(listener);
+    }
+    
+    private void mostrarAlarma(){
+        AlarmaEvent event = new AlarmaEvent(this, missatge);
+        for(AlarmaListener listener : listeners){
+            listener.alarmaActivada(event);
+        }
     }
 
     public boolean isFormatHores() {
