@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package capllonch_massanet_francesc_sig2_ud03;
+package capllonch_massanet_francesc_sig_ud03;
 import java.util.EventObject;
 
 /**
@@ -12,9 +12,9 @@ import java.util.EventObject;
 public class AlarmaEvent extends EventObject{
     private String missatge = "Alarma!";
     
-    public AlarmaEvent(Object source) {
+    public AlarmaEvent(Object source, String missatge) {
         super(source);
-        getMissatge();
+        this.missatge = missatge;
     }
 
     public String getMissatge() {
