@@ -11,6 +11,7 @@ import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.plaf.ComponentUI;
 import javax.swing.Timer;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  *
@@ -25,8 +26,8 @@ public class RellotgeDigital extends JLabel{
     private String missatge = "Alarma!";
     
     private Timer timer;
-    private List<AlarmaListener> listeners = new ArrayList<>();
-
+    private List<AlarmaListener> listeners = new CopyOnWriteArrayList<>();
+    
     public RellotgeDigital() {
         actualitzarRellotge();
         timer = new Timer(1000, e ->{
@@ -79,6 +80,7 @@ public class RellotgeDigital extends JLabel{
 
     public void setFormatHores(boolean formatHores) {
         this.format24 = formatHores;
+        actualitzarRellotge();
     }
 
     public boolean isAlarmaActivada() {
@@ -94,7 +96,7 @@ public class RellotgeDigital extends JLabel{
     }
 
     public void setHoraAlarma(int horaAlarma) {
-        if(horaAlarma > 0 || horaAlarma < 59){
+        if(horaAlarma > 0 && horaAlarma < 23){
             this.horaAlarma = horaAlarma;
         }
         
@@ -105,7 +107,7 @@ public class RellotgeDigital extends JLabel{
     }
 
     public void setMinutAlarma(int minutAlarma) {
-        if(horaAlarma > 0 || horaAlarma < 59){
+        if(horaAlarma > 0 && horaAlarma < 59){
             this.minutAlarma = minutAlarma;
         }
     }
