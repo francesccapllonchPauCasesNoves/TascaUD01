@@ -85,7 +85,7 @@ public class FormulariAlarma extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(33, 33, 33)
                         .addComponent(jButton1)))
-                .addContainerGap(221, Short.MAX_VALUE))
+                .addContainerGap(41, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -128,7 +128,6 @@ public class FormulariAlarma extends javax.swing.JFrame {
 
         rellotgeDigital1.setHoraAlarma(hora);
         rellotgeDigital1.setMinutAlarma(minut);
-        rellotgeDigital1.setMissatge(jTextField1.getText());
         rellotgeDigital1.setAlarmaActivada(true);
 
         jLabel1.setText(String.format("Alarma programada: %02d:%02d", hora, minut));

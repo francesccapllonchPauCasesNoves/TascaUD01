@@ -3,13 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package capllonch_massanet_francesc_sig_ud03;
-import java.awt.Component;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JLabel;
-import javax.swing.plaf.ComponentUI;
 import javax.swing.Timer;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -96,7 +93,7 @@ public class RellotgeDigital extends JLabel{
     }
 
     public void setHoraAlarma(int horaAlarma) {
-        if(horaAlarma > 0 && horaAlarma < 23){
+        if(horaAlarma >= 0 && horaAlarma <= 23){
             this.horaAlarma = horaAlarma;
         }
         
@@ -107,7 +104,7 @@ public class RellotgeDigital extends JLabel{
     }
 
     public void setMinutAlarma(int minutAlarma) {
-        if(horaAlarma > 0 && horaAlarma < 59){
+        if(horaAlarma >= 0 && horaAlarma <= 59){
             this.minutAlarma = minutAlarma;
         }
     }
